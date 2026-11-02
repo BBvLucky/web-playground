@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useT } from "next-i18next/client";
 
 import { createClient } from "@/lib/supabase/client";
 import { getUserFriendlyError } from "@/lib/authErrorMessages";
@@ -17,6 +18,7 @@ const emptyErrors: Errors = { email: null, password: null, confirm: null };
 export function useAuth(mode: "login" | "register") {
   const router = useRouter();
   const supabase = createClient();
+  const [t] = useT("common");
 
   const [values, setValues] = useState({
     email: "",
@@ -58,7 +60,7 @@ export function useAuth(mode: "login" | "register") {
         }));
 
     if (error) {
-      const userFriendlyError = getUserFriendlyError(error);
+      const userFriendlyError = getUserFriendlyError(error, t);
       setFormError(userFriendlyError);
       setLoading(false);
       return;

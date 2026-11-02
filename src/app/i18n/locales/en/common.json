@@ -22,5 +22,15 @@
     "light": "Light",
     "dark": "Dark",
     "system": "System"
+  },
+  "authErrors": {
+    "email_already_registered": "This email is already registered. Please sign in with your credentials.",
+    "email_confirmation_required_registration": "Email confirmation is required to complete registration. Check your inbox and click the confirmation link.",
+    "invalid_credentials": "Invalid email or password. Please check and try again.",
+    "rate_limit": "Too many login attempts. Please wait a moment before trying again.",
+    "email_confirmation_required_login": "Please confirm your email using the link we sent to your inbox.",
+    "invalid_grant": "Session expired. Please sign in again.",
+    "session_expired": "Your session has expired. Please sign in again.",
+    "generic": "An error occurred during authentication. Please try again later."
   }
 }

@@ -1,12 +1,15 @@
 import Dropdown from "./Dropdown";
+import { getT } from "next-i18next/server";
 
-export default function Header() {
+export default async function Header() {
+  const { t } = await getT("common");
+
   return (
     <header className="bg-bg-card border-b border-neutral-200 dark:border-neutral-800 px-4 md:px-6 flex items-center justify-between sticky top-0 z-40 transition-colors h-16">
       <div className="flex items-center gap-2">
         <span className="text-2xl">📊</span>
         <span className="font-bold text-lg hidden sm:block tracking-tight">
-          Cryptocrap
+          {t("media.name")}
         </span>
       </div>
 
