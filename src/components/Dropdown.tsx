@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useT } from "next-i18next/client";
 
-import { useGetUserProvider } from "@/providers/AuthProvider";
+import { useAuthSession } from "@/providers/AuthProvider";
 import { createClient } from "@/lib/supabase/client";
 
 import DropdownItem from "./DropdownItem";
@@ -15,7 +15,7 @@ import DropdownLangSwitcher from "./DropdownLangSwitcher";
 function Dropdown() {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
-  const { user, loading } = useGetUserProvider();
+  const { user, loading } = useAuthSession();
   const { t } = useT("common");
 
   useEffect(() => {

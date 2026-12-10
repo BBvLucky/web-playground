@@ -46,6 +46,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function useGetUserProvider() {
+export function useAuthSession() {
   return useContext(AuthContext);
 }
