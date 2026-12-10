@@ -69,7 +69,7 @@ export function getServerSnapshot(): ThemeState {
 export function setTheme(theme: Theme) {
   const resolvedTheme = theme === "system" ? systemResolved() : theme;
   state = { theme, resolvedTheme };
-  localStorage.setItem(STORAGE_KEY, theme);
+  localStorage.setItem(THEME_KEY, theme);
   document.documentElement.setAttribute("data-theme", resolvedTheme);
   emitChange();
 }
