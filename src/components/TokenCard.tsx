@@ -13,8 +13,8 @@ interface TokenCardProps extends Pick<
   icon: string;
   loading: boolean;
   error: string | null;
-  window: TickerWindows;
-  onChangeWindow: (id: TickerWindows) => void;
+  tickerWindow: TickerWindows;
+  onChangeTickerWindow: (id: TickerWindows) => void;
   connectionStatus: ConnectionStatus;
 }
 
@@ -31,8 +31,8 @@ function TokenCard({
   error,
   price,
   priceChangePercent,
-  window,
-  onChangeWindow,
+  tickerWindow,
+  onChangeTickerWindow,
   connectionStatus,
 }: TokenCardProps) {
   const isUp = useMemo(
@@ -68,12 +68,12 @@ function TokenCard({
             active:scale-95
             disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none
             ${
-              i.id === window
+              i.id === tickerWindow
                 ? "bg-white text-slate-700 shadow-lg"
                 : "text-slate-400 hover:bg-slate-700 hover:text-slate-200"
             }
             `}
-            onClick={() => onChangeWindow(i.id)}
+            onClick={() => onChangeTickerWindow(i.id)}
             disabled={loading || connectionStatus !== "connected"}
           >
             {i.label}
@@ -81,7 +81,7 @@ function TokenCard({
         ))}
       </div>
     ),
-    [buttons, onChangeWindow, window, connectionStatus, loading],
+    [buttons, onChangeTickerWindow, tickerWindow, connectionStatus, loading],
   );
 
   if (loading || !symbol || !name || !icon) {

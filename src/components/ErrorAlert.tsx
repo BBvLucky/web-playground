@@ -6,9 +6,9 @@ interface ErrorAlertProps {
   message: string | null;
 }
 
-export const errorAlert = (props: ErrorAlertProps): React.JSX.Element => {
+export const ErrorAlert = (props: ErrorAlertProps): React.JSX.Element => {
   const { message } = props;
-  
+
   if (!message) return null as unknown as React.JSX.Element;
 
   return (
@@ -21,6 +21,6 @@ export const errorAlert = (props: ErrorAlertProps): React.JSX.Element => {
       </div>
     </div>
   );
-}
+};
 
-export default errorAlert;
+export default ErrorAlert;

@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export default function Sidebar() {
+function Sidebar() {
   const menuItems = [
     { name: "Home", href: "/", icon: "📊" },
     { name: "Portfolio", href: "/portfolio", icon: "💼" },
@@ -37,3 +37,5 @@ export default function Sidebar() {
     </aside>
   );
 }
+
+export default Sidebar;

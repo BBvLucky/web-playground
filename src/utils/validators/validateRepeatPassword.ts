@@ -1,4 +1,4 @@
-export function validateConfirm(
+export function validateRepeatPassword(
   password: string,
   confirm: string,
 ): string | null {

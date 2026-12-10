@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useState } from "react";
+import { useT } from "next-i18next/client";
 
 import TokenCard from "@/components/TokenCard";
 import { usePriceDataStream } from "@/hooks/usePriceDataStream";
@@ -32,11 +33,12 @@ const coins = [
 ];
 
 function Home() {
-  const [window, setWindow] = useState<TickerWindows>("1d");
+  const [tickerWindow, setTickerWindow] = useState<TickerWindows>("1d");
   const { data, loading, error, connectionStatus } = usePriceDataStream(
     COINS_LIST,
-    window,
+    tickerWindow,
   );
+  const { t } = useT("common");
 
   const renderTokenCard = useCallback(
     () =>
@@ -53,23 +55,23 @@ function Home() {
             priceChangePercent={extractedData?.priceChangePercent}
             loading={loading}
             error={error}
-            onChangeWindow={setWindow}
-            window={window}
+            onChangeTickerWindow={setTickerWindow}
+            tickerWindow={tickerWindow}
             connectionStatus={connectionStatus}
           />
         );
       }),
-    [data, error, loading, connectionStatus, window],
+    [data, error, loading, connectionStatus, tickerWindow],
   );
 
   return (
     <div className="space-y-6">
       <div>
         <h1 className="text-xl md:text-2xl font-black tracking-tight">
-          Обзор рынка
+          {t("homePage.title")}
         </h1>
         <p className="text-xs md:text-sm text-neutral-400 mt-1">
-          Следите за курсами ведущих криптовалют в реальном времени.
+          {t("homePage.subtitle")}
         </p>
       </div>
 

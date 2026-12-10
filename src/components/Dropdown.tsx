@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useT } from "next-i18next/client";
 
-import { useGetUserProvider } from "@/providers/useGetUserProvider";
+import { useGetUserProvider } from "@/providers/AuthProvider";
 import { createClient } from "@/lib/supabase/client";
 
 import DropdownItem from "./DropdownItem";

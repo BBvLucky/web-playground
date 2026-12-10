@@ -8,7 +8,7 @@ import { createClient } from "@/lib/supabase/client";
 import { getUserFriendlyError } from "@/lib/authErrorMessages";
 import { validateEmail } from "@/utils/validators/validateEmail";
 import { validatePassword } from "@/utils/validators/validatePassword";
-import { validateConfirm } from "@/utils/validators/validateRepeatPassword";
+import { validateRepeatPassword } from "@/utils/validators/validateRepeatPassword";
 
 type Field = "email" | "password" | "confirm";
 type Errors = Record<Field, string | null>;
@@ -44,7 +44,7 @@ export function useAuth(mode: "login" | "register") {
       password: validatePassword(values.password),
       confirm:
         mode === "register"
-          ? validateConfirm(values.password, values.confirm)
+          ? validateRepeatPassword(values.password, values.confirm)
           : null,
     };
     setErrors(newErrors);

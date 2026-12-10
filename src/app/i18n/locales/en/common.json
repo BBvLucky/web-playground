@@ -32,5 +32,9 @@
     "invalid_grant": "Session expired. Please sign in again.",
     "session_expired": "Your session has expired. Please sign in again.",
     "generic": "An error occurred during authentication. Please try again later."
+  },
+  "homePage": {
+    "title": "Market Overview",
+    "subtitle": "Track leading cryptocurrencies' rates in real time."
   }
 }

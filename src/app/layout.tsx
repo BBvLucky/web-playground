@@ -6,9 +6,10 @@ import { getResources, getT, initServerI18next } from "next-i18next/server";
 
 import Header from "@/components/Header";
 import Sidebar from "@/components/Sidebar";
-import { AuthProvider } from "@/providers/useGetUserProvider";
+import { AuthProvider } from "@/providers/AuthProvider";
 import { ThemeProvider } from "@/providers/ThemeProvider";
 import i18nConfig from "@/i18n.config";
+import { THEME_KEY } from "@/consts";
 
 import "./globals.css";
 
@@ -53,7 +54,7 @@ export default async function RootLayout({
           dangerouslySetInnerHTML={{
             __html: `(function () {
                 try {
-                  var t = localStorage.getItem("web-playground-theme");
+                  var t = localStorage.getItem(${THEME_KEY});
                   var dark = t === "dark" ||
                     (t !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
                   document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");

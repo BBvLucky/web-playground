@@ -1,7 +1,7 @@
 import Dropdown from "./Dropdown";
 import { getT } from "next-i18next/server";
 
-export default async function Header() {
+async function Header() {
   const { t } = await getT("common");
 
   return (
@@ -25,3 +25,5 @@ export default async function Header() {
     </header>
   );
 }
+
+export default Header;

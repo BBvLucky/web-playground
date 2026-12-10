@@ -1,3 +1,5 @@
+import { THEME_KEY } from "@/consts";
+
 export type Theme = "light" | "dark" | "system";
 export type ResolvedTheme = "light" | "dark";
 
@@ -5,8 +7,6 @@ export interface ThemeState {
   theme: Theme;
   resolvedTheme: ResolvedTheme;
 }
-
-const STORAGE_KEY = "web-playground-theme";
 
 const SERVER_SNAPSHOT: ThemeState = { theme: "system", resolvedTheme: "light" };
 
@@ -21,7 +21,7 @@ function systemResolved(): ResolvedTheme {
 
 function readStored(): Theme {
   if (typeof window === "undefined") return "system";
-  const v = localStorage.getItem(STORAGE_KEY);
+  const v = localStorage.getItem(THEME_KEY);
   return v === "light" || v === "dark" || v === "system" ? v : "system";
 }
 
