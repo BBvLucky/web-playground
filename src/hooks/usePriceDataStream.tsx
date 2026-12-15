@@ -23,6 +23,7 @@ const MAX_RETRY_DELAY = 15_000;
 const BASE_RETRY_DELAY = 1_000;
 const HEARTBEAT_INTERVAL = 15_000;
 const PONG_TIMEOUT = 5_000;
+const SNAPSHOT_MAX_ATTEMPTS = 3;
 
 function backoffDelay(attempt: number): number {
   const exponential = BASE_RETRY_DELAY * 2 ** attempt;
@@ -92,37 +93,69 @@ export function usePriceDataStream(
         windowSize: window,
       });
 
-      try {
-        const res = await fetch(
-          `https://api.binance.com/api/v3/ticker?${params}`,
-        );
-        if (!res.ok) return;
-
-        const rows = (await res.json()) as Array<{
-          s: string;
-          c: string;
-          P: string;
-        }>;
-
+      for (let attempt = 0; attempt < SNAPSHOT_MAX_ATTEMPTS; attempt++) {
         if (disposed) return;
 
-        const patch: Record<string, CryptoData> = {};
-        for (const row of rows) {
-          if (symbolsSet.has(row.s)) {
-            patch[row.s] = {
-              symbol: row.s,
-              price: row.c,
-              priceChangePercent: row.P,
-            };
+        try {
+          const res = await fetch(
+            `https://api.binance.com/api/v3/ticker?${params}`,
+          );
+
+          if (!res.ok) {
+            console.warn(
+              `[ws] snapshot fetch failed (attempt ${attempt + 1}/${SNAPSHOT_MAX_ATTEMPTS}): HTTP ${res.status}`,
+            );
+          } else {
+            const rows = (await res.json()) as Array<{
+              s: string;
+              c: string;
+              P: string;
+            }>;
+
+            if (disposed) return;
+
+            const patch: Record<string, CryptoData> = {};
+            for (const row of rows) {
+              if (symbolsSet.has(row.s)) {
+                patch[row.s] = {
+                  symbol: row.s,
+                  price: row.c,
+                  priceChangePercent: row.P,
+                };
+              }
+            }
+
+            setState((prev) => ({
+              ...prev,
+              data: { ...prev.data, ...patch },
+              loading: false,
+              error: null,
+            }));
+            return;
           }
+        } catch (e) {
+          console.warn(
+            `[ws] snapshot fetch error (attempt ${attempt + 1}/${SNAPSHOT_MAX_ATTEMPTS}):`,
+            e,
+          );
         }
 
+        if (attempt < SNAPSHOT_MAX_ATTEMPTS - 1) {
+          const delay = backoffDelay(attempt);
+          await new Promise((resolve) => setTimeout(resolve, delay));
+        }
+      }
+
+      // All attempts failed — surface it instead of failing silently.
+      // The WS stream may still deliver data; if a ticker message arrives,
+      // the error is cleared there.
+      if (!disposed) {
         setState((prev) => ({
           ...prev,
-          data: { ...prev.data, ...patch },
           loading: false,
+          error: "Failed to load initial price snapshot",
         }));
-      } catch {}
+      }
     };
 
     const scheduleReconnect = () => {
@@ -218,6 +251,7 @@ export function usePriceDataStream(
                     },
                   },
                   loading: false,
+                  error: null,
                 }));
               }
             }
