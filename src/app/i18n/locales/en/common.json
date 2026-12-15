@@ -33,6 +33,13 @@
     "session_expired": "Your session has expired. Please sign in again.",
     "generic": "An error occurred during authentication. Please try again later."
   },
+  "validators": {
+    "required": "This field is required",
+    "invalid_email": "Invalid email address",
+    "password_min_length": "Minimum {{length}} characters",
+    "confirm_required": "Please confirm your password",
+    "passwords_mismatch": "Passwords do not match"
+  },
   "homePage": {
     "title": "Market Overview",
     "subtitle": "Track leading cryptocurrencies' rates in real time."

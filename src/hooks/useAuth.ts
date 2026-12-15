@@ -40,11 +40,11 @@ export function useAuth(mode: "login" | "register") {
     setFormError(null);
 
     const newErrors: Errors = {
-      email: validateEmail(values.email),
-      password: validatePassword(values.password),
+      email: validateEmail(values.email, t),
+      password: validatePassword(values.password, t),
       confirm:
         mode === "register"
-          ? validateRepeatPassword(values.password, values.confirm)
+          ? validateRepeatPassword(values.password, values.confirm, t)
           : null,
     };
     setErrors(newErrors);

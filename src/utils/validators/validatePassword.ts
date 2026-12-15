@@ -1,7 +1,14 @@
-import { MIN_PASSWORD_LENGTH, REQUIRED_MESSAGE } from "@/consts";
+import type { TFunction } from "i18next";
 
-export function validatePassword(password: string): string | null {
-  if (!password) return REQUIRED_MESSAGE;
-  if (password.length < MIN_PASSWORD_LENGTH) return "Минимум 6 символов";
+import { MIN_PASSWORD_LENGTH } from "@/consts";
+
+export function validatePassword(
+  password: string,
+  t: TFunction<"common">,
+): string | null {
+  if (!password) return t("validators.required");
+  if (password.length < MIN_PASSWORD_LENGTH) {
+    return t("validators.password_min_length", { length: MIN_PASSWORD_LENGTH });
+  }
   return null;
 }
